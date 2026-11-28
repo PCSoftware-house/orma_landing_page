@@ -23,6 +23,7 @@ export default function Team() {
               </span>
               <div className="min-w-0">
                 <p className="text-[15px] font-medium text-ink">{person.name}</p>
+                <p className="text-[13px] text-muted">{person.role}</p>
                 <a
                   href={`mailto:${person.email}`}
                   className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted transition hover:text-ink"

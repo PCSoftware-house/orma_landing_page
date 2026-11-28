@@ -41,18 +41,31 @@ export const FOOTER_COLUMNS = [
 
 export const CONTACTS = [
   {
-    name: 'Valerio',
-    phoneDisplay: '351 826 8907',
-    phoneTel: '+393518268907',
-    email: 'valerio@getorma.app',
-  },
-  {
     name: 'Damiano',
+    role: 'Co-founder & CEO',
+    focus: 'Preventivi e consulenza',
+    description:
+      'Per richiedere un preventivo e capire cosa può fare al caso del tuo locale: ti guida passo passo sul da farsi.',
     phoneDisplay: '334 854 5132',
     phoneTel: '+393348545132',
     email: 'damiano@getorma.app',
+    whatsappText: 'Ciao Damiano, vorrei capire cosa può fare Orma per il mio locale.',
+  },
+  {
+    name: 'Valerio',
+    role: 'Co-founder & CTO',
+    focus: 'Supporto e domande tecniche',
+    description:
+      'Per problemi tecnici se sei già cliente, o per domande tecniche prima di diventarlo.',
+    phoneDisplay: '351 826 8907',
+    phoneTel: '+393518268907',
+    email: 'valerio@getorma.app',
+    whatsappText: 'Ciao Valerio, avrei una domanda tecnica su Orma.',
   },
 ]
+
+export const whatsappUrl = ({ phoneTel, whatsappText }) =>
+  `https://wa.me/${phoneTel.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappText)}`
 
 export const SEO = {
   '/': {
