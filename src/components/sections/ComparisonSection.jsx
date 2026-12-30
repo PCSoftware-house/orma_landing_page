@@ -11,12 +11,12 @@ const ROWS = [
     title: 'Menu sincronizzato',
     today:
       'Piatti esauriti comunicati a voce, listini da ristampare e cameriere che deve tornare al tavolo a dire “questo è finito”.',
-    next: 'Cambi un prezzo o disattivi un piatto finito dal telefono: si aggiorna all’istante sul palmare del cameriere, sul QR code al tavolo e, se collegato, sul tuo sito web. Zero scuse, zero errori.',
+    next: 'Cambi un prezzo o disattivi un piatto finito dal telefono: si aggiorna all’istante sul palmare del cameriere, sul QR code al tavolo e, se collegato, sul tuo sito web. Meno malintesi in sala.',
   },
   {
     title: 'Rotazione Tavoli e Comande',
     today: 'Malintesi tra sala e cucina, comande perse e tempi di attesa che si allungano.',
-    next: 'Passaggio istantaneo tra cassa, palmare e KDS cucina. Zero errori, rotazione dei tavoli +20% più veloce.',
+    next: 'Passaggio istantaneo tra cassa, palmare e KDS cucina. Meno errori sulle comande e attese più brevi.',
   },
 ]
 

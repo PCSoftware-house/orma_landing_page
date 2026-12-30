@@ -226,7 +226,7 @@ const CARDS = [
   {
     tone: 'zafferano',
     title: 'Menu Sincronizzato in 1 Secondo',
-    body: 'Cambi un prezzo o disattivi un piatto finito dal telefono: si aggiorna all’istante sul palmare del cameriere, sul QR code al tavolo e, se collegato, sul tuo sito web. Zero scuse, zero errori.',
+    body: 'Cambi un prezzo o disattivi un piatto finito dal telefono: si aggiorna all’istante sul palmare del cameriere, sul QR code al tavolo e, se collegato, sul tuo sito web. Meno malintesi in sala.',
     Widget: MenuWidget,
   },
   {

@@ -29,7 +29,8 @@ function loadAnalytics() {
 // compact: versione bassa e senza blocco dello scroll per la pagina di scelta. Pubblica il proprio
 // ingombro in --cookie-space, così la pagina gli riserva spazio e il banner non copre nulla.
 export default function CookieBanner({ compact = false }) {
-  const [visible, setVisible] = useState(false)
+  // Si decide prima di disegnare, così la pagina non si sposta quando compare.
+  const [visible, setVisible] = useState(() => !['granted', 'denied'].includes(readConsent()))
   const [nudge, setNudge] = useState(false)
   const nudgeTimer = useRef(null)
   const panelRef = useRef(null)

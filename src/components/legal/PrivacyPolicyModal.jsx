@@ -1,11 +1,26 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 
 export default function PrivacyPolicyModal({ open, onClose }) {
+  const closeRef = useRef(null)
+
+  // Il focus entra nella finestra e, alla chiusura, torna dov'era.
+  useEffect(() => {
+    if (!open) return undefined
+    const previous = document.activeElement
+    closeRef.current?.focus({ preventScroll: true })
+    return () => previous?.focus?.({ preventScroll: true })
+  }, [open])
+
   useEffect(() => {
     if (!open) return undefined
     function onKey(event) {
       if (event.key === 'Escape') onClose()
+      // L'unico comando è "Chiudi": Tab non deve finire sulla pagina coperta.
+      if (event.key === 'Tab') {
+        event.preventDefault()
+        closeRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -32,9 +47,10 @@ export default function PrivacyPolicyModal({ open, onClose }) {
             Informativa privacy
           </h2>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-ink"
+            className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition before:absolute before:-inset-1.5 before:content-[''] hover:bg-ink/[0.06] hover:text-ink"
             aria-label="Chiudi"
           >
             <X size={16} strokeWidth={1.75} />

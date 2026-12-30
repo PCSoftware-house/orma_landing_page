@@ -43,6 +43,7 @@ export default {
       fontFamily: {
         sans: [
           'Inter',
+          '"Inter Fallback"',
           'SF Pro Display',
           'ui-sans-serif',
           'system-ui',

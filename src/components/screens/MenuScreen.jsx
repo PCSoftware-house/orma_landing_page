@@ -10,7 +10,7 @@ export default function MenuScreen({ data }) {
     <div data-screen="menu" className="flex h-full flex-col">
       <header className="border-b border-os-line px-4 py-3 lg:px-5 lg:py-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-[11px] font-semibold tracking-[0.12em] text-os-secondary">MENU</h1>
+          <h2 className="text-[11px] font-semibold tracking-[0.12em] text-os-secondary">MENU</h2>
           <span className="text-[18px] font-extrabold leading-none text-os-reservation">+</span>
         </div>
         <div className="no-scrollbar -mx-1 mt-2 flex gap-1 overflow-x-auto lg:mx-0 lg:mt-3 lg:gap-2">

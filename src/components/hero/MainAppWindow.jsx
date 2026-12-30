@@ -94,7 +94,6 @@ function MobileTabs({ activeTab, onTab }) {
           <button
             key={tab.id}
             type="button"
-            aria-label={tab.label}
             aria-current={active ? 'page' : undefined}
             onClick={() => onTab(tab.id)}
             className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[10px] leading-none tracking-[-0.02em] min-[360px]:text-[11px] transition-colors duration-150 ${

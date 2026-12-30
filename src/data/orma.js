@@ -20,6 +20,12 @@ export const CLIENTS_INTRO = {
   title: 'Chi ha scelto Orma.',
 }
 
+export const CLIENT_MODULES = [
+  { icon: CreditCard, label: 'Cassa', detail: 'Conti e incassi' },
+  { icon: Receipt, label: 'Comande', detail: 'Dal banco alla cucina' },
+  { icon: UtensilsCrossed, label: 'Menu', detail: 'Prezzi e disponibilità' },
+]
+
 // Campi da completare appena arrivano i dati: finché sono null la pagina non li mostra
 // (city, url) o usa un segnaposto (logo → monogramma).
 export const CLIENTS = [
@@ -30,14 +36,10 @@ export const CLIENTS = [
     sector: 'Ristorazione',
     city: null,
     url: null,
-    description: 'Con Orma ha cassa, comande e menu in un’unica piattaforma, senza hardware dedicato.',
+    description: 'Cliente di Orma, il gestionale per la ristorazione.',
+    // Da impostare a CLIENT_MODULES (o a una parte) quando è confermato cosa usa: finché è null non si vede.
+    modules: null,
   },
-]
-
-export const CLIENT_MODULES = [
-  { icon: CreditCard, label: 'Cassa', detail: 'Conti e incassi' },
-  { icon: Receipt, label: 'Comande', detail: 'Dal banco alla cucina' },
-  { icon: UtensilsCrossed, label: 'Menu', detail: 'Prezzi e disponibilità' },
 ]
 
 export const CLIENTS_CTA = {

@@ -420,7 +420,7 @@ export default function AnalyticsScreen({ data }) {
 
   return (
     <div data-screen="analytics" className="h-full overflow-auto bg-os-bg p-3 lg:p-4">
-      <h1 className="text-[16px] font-semibold tracking-[-0.02em] text-os-text">Statistiche e analytics</h1>
+      <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-os-text">Statistiche e analytics</h2>
 
       <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Periodo">
         {PERIODS.map((item) => {

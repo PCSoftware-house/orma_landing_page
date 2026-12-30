@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { CLIENT_MODULES, CLIENTS, CLIENTS_CTA, CLIENTS_INTRO } from '../../data/orma'
+import { CLIENTS, CLIENTS_CTA, CLIENTS_INTRO } from '../../data/orma'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
@@ -39,17 +39,19 @@ function ClientCard({ client }) {
         </div>
       </div>
       <p className="mt-5 max-w-xl text-[14px] leading-relaxed text-muted">{client.description}</p>
-      <ul className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
-        {CLIENT_MODULES.map(({ icon: Icon, label, detail }) => (
-          <li key={label} className="flex items-center gap-3 rounded-lg border border-line bg-elevate px-3 py-2.5">
-            <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-accent" />
-            <span className="min-w-0">
-              <span className="block text-[13px] font-medium text-ink">{label}</span>
-              <span className="block text-[11px] text-muted">{detail}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {client.modules ? (
+        <ul className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
+          {client.modules.map(({ icon: Icon, label, detail }) => (
+            <li key={label} className="flex items-center gap-3 rounded-lg border border-line bg-elevate px-3 py-2.5">
+              <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-accent" />
+              <span className="min-w-0">
+                <span className="block text-[13px] font-medium text-ink">{label}</span>
+                <span className="block text-[11px] text-muted">{detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </GlassCard>
   )
 }

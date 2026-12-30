@@ -19,6 +19,7 @@ Ogni sito ha marchio, menu, CTA, footer e testi di contatto propri in `SITES` (`
 
 - **Framework:** React 18 + Vite + React Router 7
 - **Styling:** Tailwind CSS + Lucide React (Icons)
+- **Carattere:** Inter, servito dal sito stesso (`src/assets/fonts`), senza richieste a Google Fonts
 - **Design System:** nero, grigio chiaro e zafferano; niente sfumature né bagliori
 
 Testi di navigazione, CTA, contatti e SEO stanno in `src/config/site.js`; i testi delle pagine in `src/data/`.
@@ -63,6 +64,8 @@ npm run build
 ```
 
 `npm run build` esegue anche `scripts/postbuild-head.mjs`, che genera un HTML per rotta (`dist/orma/index.html`, `dist/orma.html`, …) con title, description e Open Graph propri, più `dist/404.html`. Le immagini di anteprima social stanno in `public/og/` (1200×630).
+
+`public/_redirects` e `public/_headers` (intestazioni di sicurezza) sono letti da Cloudflare.
 
 ## 📄 Licenza
 

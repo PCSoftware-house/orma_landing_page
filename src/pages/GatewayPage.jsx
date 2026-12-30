@@ -123,8 +123,9 @@ export default function GatewayPage() {
   // Le due pagine si scaricano mentre si sceglie: al tocco la metà si apre senza attese.
   useEffect(() => {
     const timer = setTimeout(() => {
-      import('./OrmaLandingPage')
-      import('./WebsitesPage')
+      // Se non arrivano ora ci riprova il router al tocco.
+      import('./OrmaLandingPage').catch(() => {})
+      import('./WebsitesPage').catch(() => {})
     }, 600)
     return () => clearTimeout(timer)
   }, [])

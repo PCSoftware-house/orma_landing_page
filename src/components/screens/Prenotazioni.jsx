@@ -19,9 +19,9 @@ export default function Prenotazioni({ data }) {
       <section className="flex min-w-0 flex-col lg:w-1/2 lg:border-r border-[#27272A] bg-[#18181B]">
         <header className="border-b border-[#27272A] px-3 py-3 lg:px-4 lg:py-4">
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-[11px] font-semibold tracking-[0.12em] text-[#A1A1AA]">
+            <h2 className="text-[11px] font-semibold tracking-[0.12em] text-[#A1A1AA]">
               GESTORE PRENOTAZIONI
-            </h1>
+            </h2>
             <span className="rounded-lg bg-[#F97316] px-2.5 py-1 text-[11px] font-extrabold text-[#0B0B0C]">
               NUOVA
             </span>

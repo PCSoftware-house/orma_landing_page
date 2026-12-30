@@ -16,7 +16,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
-          In sala Orma azzera gli errori sulle comande e sincronizza cassa, palmari e KDS cucina in
+          In sala Orma riduce gli errori sulle comande e sincronizza cassa, palmari e KDS cucina in
           un secondo. E se colleghi il tuo sito web, menu e prenotazioni online arrivano dritti al
           gestionale.
         </p>
