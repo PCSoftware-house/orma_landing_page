@@ -27,7 +27,7 @@ const lazyPage = (load, path) => async () => {
 
 // Mentre arriva la pagina si vede solo il fondo, già del colore del sito.
 function RouteFallback() {
-  return <div data-site={siteFor(window.location.pathname).id} className="min-h-screen bg-canvas" aria-hidden="true" />
+  return <div data-site={siteFor(window.location.pathname).id} className="min-h-svh bg-canvas" aria-hidden="true" />
 }
 
 export const router = createBrowserRouter([

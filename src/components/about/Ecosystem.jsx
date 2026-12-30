@@ -5,6 +5,7 @@ import GlassCard from '../ui/GlassCard'
 import { LogoMark } from '../ui/Logo'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 
 export default function Ecosystem() {
   return (
@@ -12,7 +13,7 @@ export default function Ecosystem() {
       <Reveal>
         <SectionHeading {...ECOSYSTEM_INTRO} />
       </Reveal>
-      <div className="grid items-stretch gap-4 md:grid-cols-3">
+      <Swipe label="I nostri servizi" className="grid items-stretch gap-4 md:grid-cols-3">
         {ECOSYSTEM.map((item, index) => {
           const Icon = item.icon
           return (
@@ -36,7 +37,7 @@ export default function Ecosystem() {
             </Reveal>
           )
         })}
-      </div>
+      </Swipe>
     </section>
   )
 }

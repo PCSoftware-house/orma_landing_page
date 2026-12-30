@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal'
+import Swipe from '../ui/Swipe'
 
 const ROWS = [
   {
@@ -32,7 +33,7 @@ export default function ComparisonSection() {
         </p>
       </Reveal>
 
-      <div className="mt-8 grid sm:mt-12 gap-4 lg:grid-cols-3">
+      <Swipe label="Oggi e con Orma a confronto" className="mt-8 grid sm:mt-12 gap-4 lg:grid-cols-3">
         {ROWS.map((row, index) => (
           <Reveal
             as="article"
@@ -53,7 +54,7 @@ export default function ComparisonSection() {
             </div>
           </Reveal>
         ))}
-      </div>
+      </Swipe>
     </section>
   )
 }

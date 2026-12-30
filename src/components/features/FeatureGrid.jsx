@@ -3,6 +3,7 @@ import { Globe, QrCode, Smartphone } from 'lucide-react'
 import dataset from '../../data/mock_dataset.json'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
+import Swipe from '../ui/Swipe'
 import WindowHeader from '../ui/WindowHeader'
 
 const WEEK = dataset.weekly_traffic
@@ -73,7 +74,7 @@ function FloorWidget() {
         <span className="h-1.5 w-1.5 rounded-full bg-[#F2BE62]" />
         LIVE
       </span>
-      <div className="flex items-center gap-6 sm:gap-8">
+      <div className="flex items-center gap-2 max-[380px]:scale-[0.8] md:gap-8">
         <MiniTable number="101" covers={2} occupied />
         <MiniTable number="102" covers={4} />
         <MiniTable number="103" covers={4} note="22:00 valerio" />
@@ -252,7 +253,7 @@ export default function FeatureGrid() {
         </p>
       </Reveal>
 
-      <div className="grid items-stretch gap-4 md:grid-cols-2">
+      <Swipe label="Le quattro aree di Orma" className="grid items-stretch gap-4 md:grid-cols-2">
         {CARDS.map((card, index) => (
           <Reveal key={card.title} delay={(index % 2) * 80} className="h-full">
             <GlassCard interactive data-tone={card.tone} className="flex h-full flex-col">
@@ -267,7 +268,7 @@ export default function FeatureGrid() {
             </GlassCard>
           </Reveal>
         ))}
-      </div>
+      </Swipe>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from 'lucide-react'
 import { CONTACTS, whatsappUrl } from '../../config/site'
 import { trackWhatsappClick } from '../../lib/analytics'
+import Swipe from '../ui/Swipe'
 
 export default function FinalCta({
   site,
@@ -12,7 +13,7 @@ export default function FinalCta({
       <div data-tone={site.id === 'websites' ? 'nero' : 'grigio'} className="mx-auto max-w-4xl rounded-2xl border border-line bg-surface px-3 py-10 text-center sm:px-12 sm:py-12">
         <h2 className="text-balance text-[1.75rem] font-medium leading-[1.2] tracking-[-0.04em] text-ink sm:text-4xl">{title}</h2>
         <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted">{body}</p>
-        <div className="mt-10 grid w-full grid-cols-1 gap-4 text-left md:grid-cols-2">
+        <Swipe label="Contatti" className="swipe-contacts mt-10 grid w-full grid-cols-1 gap-4 text-left md:grid-cols-2">
           {CONTACTS.map((contact) => (
             <div
               key={contact.name}
@@ -60,7 +61,7 @@ export default function FinalCta({
               </div>
             </div>
           ))}
-        </div>
+        </Swipe>
       </div>
     </section>
   )

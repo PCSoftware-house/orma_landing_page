@@ -1,6 +1,7 @@
 import { PROCESS, PROCESS_INTRO } from '../../data/websites'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 
 export default function ProcessSteps() {
   return (
@@ -8,7 +9,7 @@ export default function ProcessSteps() {
       <Reveal>
         <SectionHeading {...PROCESS_INTRO} />
       </Reveal>
-      <ol className="grid gap-4 md:grid-cols-2">
+      <Swipe as="ol" label="I quattro passaggi" className="grid gap-4 md:grid-cols-2">
         {PROCESS.map((step, index) => (
           <Reveal
             as="li"
@@ -29,7 +30,7 @@ export default function ProcessSteps() {
             </p>
           </Reveal>
         ))}
-      </ol>
+      </Swipe>
     </section>
   )
 }

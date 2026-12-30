@@ -2,6 +2,7 @@ import { PRINCIPLES, PRINCIPLES_INTRO } from '../../data/about'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 
 export default function Principles() {
   return (
@@ -9,7 +10,7 @@ export default function Principles() {
       <Reveal>
         <SectionHeading {...PRINCIPLES_INTRO} />
       </Reveal>
-      <div className="grid items-stretch gap-4 md:grid-cols-2">
+      <Swipe label="I nostri principi" className="grid items-stretch gap-4 md:grid-cols-2">
         {PRINCIPLES.map((principle, index) => {
           const Icon = principle.icon
           return (
@@ -26,7 +27,7 @@ export default function Principles() {
             </Reveal>
           )
         })}
-      </div>
+      </Swipe>
     </section>
   )
 }

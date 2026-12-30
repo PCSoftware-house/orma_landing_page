@@ -3,6 +3,7 @@ import { WORKS, WORKS_INTRO } from '../../data/websites'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 import WindowHeader from '../ui/WindowHeader'
 
 export default function WorksSection() {
@@ -11,7 +12,7 @@ export default function WorksSection() {
       <Reveal>
         <SectionHeading {...WORKS_INTRO} />
       </Reveal>
-      <div className="grid gap-4 md:grid-cols-2">
+      <Swipe label="Siti realizzati" className="grid gap-4 md:grid-cols-2">
         {WORKS.map((work, index) => (
           <Reveal key={work.name} delay={index * 80} className="h-full">
             <GlassCard
@@ -58,7 +59,7 @@ export default function WorksSection() {
             </GlassCard>
           </Reveal>
         ))}
-      </div>
+      </Swipe>
     </section>
   )
 }

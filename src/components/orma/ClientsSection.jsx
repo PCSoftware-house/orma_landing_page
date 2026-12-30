@@ -4,6 +4,7 @@ import { CLIENTS, CLIENTS_CTA, CLIENTS_INTRO } from '../../data/orma'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 
 function ClientLogo({ client }) {
   if (client.logo) {
@@ -62,7 +63,7 @@ export default function ClientsSection() {
       <Reveal>
         <SectionHeading {...CLIENTS_INTRO} />
       </Reveal>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <Swipe label="Clienti di Orma" className="grid gap-4 lg:grid-cols-3">
         {CLIENTS.map((client) => (
           <Reveal key={client.name} className="h-full lg:col-span-2">
             <ClientCard client={client} />
@@ -85,7 +86,7 @@ export default function ClientsSection() {
             </div>
           </div>
         </Reveal>
-      </div>
+      </Swipe>
     </section>
   )
 }

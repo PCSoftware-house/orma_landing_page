@@ -47,7 +47,7 @@ export default function SiteLayout() {
   }, [pathname])
 
   return (
-    <div data-site={site.id} className="relative isolate min-h-screen bg-canvas">
+    <div data-site={site.id} className="relative isolate min-h-svh bg-canvas">
       <Backdrop />
       {isGateway ? null : <Navbar site={site} />}
       <main id="contenuto" tabIndex={-1} className="outline-none">

@@ -32,6 +32,8 @@ Consenso e caricamento di GA4 sono in `CookieBanner.jsx`; gli eventi in `src/lib
 
 ## 🎨 Colori
 
+Sul telefono le file di schede scorrono di lato: basta usare `components/ui/Swipe.jsx` al posto della griglia.
+
 La palette è tutta in cima a `src/index.css` ed è volutamente minima: **nero, grigio chiaro e un solo colore, lo zafferano**.
 
 - Orma, Chi siamo e la metà sinistra della pagina iniziale sono neri; Siti web è grigio chiaro (`data-site`).

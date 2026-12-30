@@ -244,28 +244,10 @@
 .sync-line::after {
   content: '';
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 45%;
+  inset: 0 auto 0 0;
+  width: 45%;
   background: rgb(var(--accent));
-  animation: sync-flow-y 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-
-@media (min-width: 768px) {
-  .sync-line::after {
-    inset: 0 auto 0 0;
-    width: 45%;
-    height: auto;
-    animation-name: sync-flow-x;
-  }
-}
-
-@keyframes sync-flow-y {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(230%);
-  }
+  animation: sync-flow-x 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @keyframes sync-flow-x {
@@ -338,6 +320,88 @@ html[data-motion='static'] .page-enter {
   }
 }
 
+/* Schede che scorrono di lato sul telefono (Swipe.jsx). Escono dai margini del contenitore, larghi
+   --bleed, e arrivano al bordo dello schermo: la scheda dopo spunta sempre un po'. */
+@media (max-width: 767px) {
+  .swipe {
+    --edge: var(--bleed, 16px);
+    display: flex;
+    gap: 12px;
+    width: auto;
+    max-width: none;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 4px var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .swipe > * {
+    flex: 0 0 min(86%, 21rem);
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  /* Compaiono insieme alla sezione: una scheda non deve accendersi mentre la si trascina */
+  .swipe [data-reveal],
+  .swipe > [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .swipe-panel {
+    --bleed: 20px;
+  }
+
+  .swipe-contacts {
+    --bleed: 12px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .swipe {
+    --bleed: 24px;
+  }
+
+  .swipe-contacts {
+    --bleed: 48px;
+  }
+}
+
+.swipe-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.swipe-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--ink) / 0.25);
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.swipe-dots [data-active] {
+  width: 18px;
+  background: rgb(var(--ink));
+}
+
 /* Pagina di scelta: due metà che riempiono lo schermo, una nera e una grigia.
    --cookie-space lo scrive CookieBanner: lo spazio del banner resta libero e non copre mai nulla. */
 .gateway {
@@ -347,8 +411,7 @@ html[data-motion='static'] .page-enter {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  /* Sotto questa misura la pagina scorre, invece di sovrapporre i testi */
-  min-height: max(100svh, calc(430px + var(--cookie-space, 0px)));
+  min-height: 100svh;
 }
 
 .doors {
@@ -382,15 +445,6 @@ html[data-motion='static'] .page-enter {
   flex-direction: column;
   align-items: center;
   padding-inline: 24px;
-}
-
-/* Telefono: le due risposte stanno sopra e sotto la domanda, le figure ai bordi esterni */
-.door-orma .door-text {
-  bottom: calc(var(--question) + var(--gap));
-}
-
-.door-websites .door-text {
-  top: calc(var(--question) + var(--gap) + 2px);
 }
 
 .door-kicker {
@@ -521,88 +575,6 @@ html[data-motion='static'] .page-enter {
 .floor {
   width: 100%;
   height: 100%;
-}
-
-/* Telefoni bassi: tutto un po' più stretto, così il banner cookie ci sta senza coprire nulla */
-@media (max-width: 767px) and (max-height: 620px) and (orientation: portrait), (max-width: 479px) and (max-height: 620px) {
-  .gateway {
-    --question: 2.125rem;
-    --gap: 14px;
-  }
-
-  .door-title {
-    font-size: 1.5rem;
-  }
-
-  .door-body {
-    margin-top: 4px;
-    font-size: 0.8125rem;
-  }
-
-  .door-cta {
-    min-height: 38px;
-    margin-top: 10px;
-  }
-}
-
-/* Ingrandimento forte: i testi vanno su più righe, quindi la pagina si allunga e scorre */
-@media (max-width: 300px) {
-  .gateway {
-    min-height: calc(600px + var(--cookie-space, 0px));
-  }
-
-  .door-text {
-    padding-inline: 12px;
-  }
-}
-
-/* Telefoni alti: c'è posto anche per le figure, tagliate dai bordi esterni */
-@media (max-width: 767px) and (min-height: 740px) and (orientation: portrait) {
-  .door-visual {
-    display: flex;
-    align-items: center;
-  }
-
-  .door-orma .door-visual {
-    top: 48px;
-    bottom: calc(var(--question) + var(--gap) + 146px);
-  }
-
-  .door-orma .door-visual {
-    container-type: size;
-  }
-
-  /* Solo file di tavoli intere: due, una o nessuna, secondo lo spazio che resta davvero
-     (con il banner cookie aperto è meno) */
-  .floor {
-    height: auto;
-    aspect-ratio: 720 / 288;
-  }
-
-  @container (min-aspect-ratio: 720 / 288) {
-    .floor {
-      aspect-ratio: 720 / 146;
-    }
-  }
-
-  @container (min-aspect-ratio: 720 / 146) {
-    .floor {
-      display: none;
-    }
-  }
-
-  .door-websites .door-visual {
-    top: calc(var(--question) + var(--gap) + 174px);
-    bottom: var(--bottom);
-  }
-
-  .door-title {
-    font-size: 1.875rem;
-  }
-
-  .door-body {
-    font-size: 0.9375rem;
-  }
 }
 
 /* Affiancate: da tablet in su e sul telefono in orizzontale */
@@ -761,6 +733,115 @@ html[data-motion='static'] .page-enter {
   top: 24%;
   left: 31%;
   box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.45);
+}
+
+/* Telefono: in ogni metà il testo sta a sinistra e la figura esce dal bordo destro. Così si vede
+   tutto appena si apre, anche con le barre del browser e il banner cookie. */
+@media (max-width: 479px), (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 561px) {
+  .gateway {
+    --question: clamp(2.125rem, 12.6vw, 3.5rem);
+    --gap: 12px;
+    /* Sotto questa misura la pagina scorre, invece di sovrapporre i testi */
+    min-height: max(100svh, calc(352px + var(--cookie-space, 0px)));
+  }
+
+  .question {
+    left: 20px;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+
+  .door {
+    text-align: left;
+  }
+
+  .door-text {
+    container-type: size;
+    inset-inline: 20px auto;
+    /* Si ferma prima della figura, che parte dal 60% */
+    width: calc(60% - 28px);
+    align-items: flex-start;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .door-orma .door-text {
+    top: 52px;
+    bottom: calc(var(--question) + var(--gap));
+  }
+
+  .door-websites .door-text,
+  .door-websites .door-visual {
+    top: calc(var(--question) + var(--gap));
+    bottom: var(--bottom);
+  }
+
+  .door-cta {
+    padding-inline: clamp(12px, 4vw, 18px);
+    font-size: clamp(0.875rem, 3.9vw, 0.9375rem);
+    white-space: nowrap;
+  }
+
+  /* Dove lo spazio è poco resta l'essenziale: nome, pulsante e figura */
+  @container (max-height: 146px) {
+    .door-body {
+      display: none;
+    }
+  }
+
+  .door-visual {
+    left: 60%;
+    display: flex;
+    align-items: center;
+  }
+
+  .door-orma .door-visual {
+    top: 52px;
+    bottom: 0;
+  }
+
+  .floor {
+    flex: none;
+    width: auto;
+    min-width: 26rem;
+    max-height: 300px;
+    aspect-ratio: 720 / 400;
+  }
+
+  .works {
+    flex: none;
+    max-height: 250px;
+  }
+
+  .works img {
+    width: 17rem;
+    box-shadow: none;
+  }
+
+  .works img:first-child {
+    top: 0;
+    left: 0;
+  }
+
+  .works img:last-child {
+    top: 32%;
+    left: 14px;
+  }
+}
+
+/* Ingrandimento forte: resta solo il testo, su tutta la larghezza, e la pagina scorre */
+@media (max-width: 300px) {
+  .gateway {
+    min-height: calc(560px + var(--cookie-space, 0px));
+  }
+
+  .door-text {
+    width: calc(100% - 40px);
+  }
+
+  .door-visual {
+    display: none;
+  }
 }
 
 /* La metà scelta si apre fino a coprire lo schermo; tornando indietro si richiude.

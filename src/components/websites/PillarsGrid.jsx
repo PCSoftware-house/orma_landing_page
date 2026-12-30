@@ -3,6 +3,7 @@ import { PILLARS, PILLARS_INTRO } from '../../data/websites'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 import { DesignVisual, PerformanceVisual, PlatformVisual } from './PillarVisuals'
 
 const TONES = { performance: 'zafferano', platform: 'nero' }
@@ -37,7 +38,7 @@ export default function PillarsGrid() {
       <Reveal>
         <SectionHeading {...PILLARS_INTRO} />
       </Reveal>
-      <div className="grid items-stretch gap-4 md:grid-cols-2">
+      <Swipe label="Cosa realizziamo" className="grid items-stretch gap-4 md:grid-cols-2">
         {PILLARS.map((pillar, index) => {
           const Visual = VISUALS[pillar.id]
           const wide = pillar.id === 'platform'
@@ -65,7 +66,7 @@ export default function PillarsGrid() {
             </Reveal>
           )
         })}
-      </div>
+      </Swipe>
     </section>
   )
 }

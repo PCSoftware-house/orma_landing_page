@@ -14,7 +14,7 @@ function Node({ node }) {
   const Icon = node.icon
   const isHub = node.id === 'orma'
   return (
-    <div className="flex flex-col items-center text-center md:w-44">
+    <div className="flex w-[5.75rem] flex-col items-center text-center md:w-44">
       <span
         className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${
           isHub ? 'border-accent bg-accent text-on-accent' : 'border-line bg-elevate text-ink'
@@ -42,13 +42,13 @@ export default function SyncFlow() {
       </Reveal>
       <Reveal delay={80}>
         <GlassCard className="px-5 py-8 sm:px-10 sm:py-10">
-          <div className="flex flex-col items-center md:flex-row md:items-start md:justify-center">
+          <div className="flex items-start justify-center">
             {SYNC.nodes.map((node, index) => (
               <Fragment key={node.id}>
                 {index > 0 ? (
                   <span
                     aria-hidden="true"
-                    className="sync-line my-3 h-10 w-px md:mx-2 md:mb-0 md:mt-7 md:h-px md:max-w-[9rem] md:flex-1"
+                    className="sync-line mt-7 h-px flex-1 md:mx-2 md:max-w-[9rem]"
                   />
                 ) : null}
                 <Node node={node} />

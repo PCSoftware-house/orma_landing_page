@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Reveal from '../ui/Reveal'
+import Swipe from '../ui/Swipe'
 
 const HOURLY_RATE = 11.5
 
@@ -119,7 +120,7 @@ export default function ROIWidget() {
       <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
         Stima basata sui tempi medi di gestione manuale della ristorazione in Italia.
       </p>
-      <div className="mt-5 grid gap-3 md:grid-cols-3">
+      <Swipe label="Dettaglio del tempo risparmiato" className="swipe-panel mt-5 grid gap-3 md:grid-cols-3">
         {details.map((item) => (
           <article key={item.title} className="rounded-xl border border-line bg-elevate p-4">
             <p className="text-[13px] font-medium text-ink">{item.title}</p>
@@ -129,7 +130,7 @@ export default function ROIWidget() {
             <p className="mt-2 text-[13px] leading-relaxed text-muted">{item.text}</p>
           </article>
         ))}
-      </div>
+      </Swipe>
       <p className="mt-5 text-[12px] leading-relaxed text-faint">
         *Calcolo economico basato su un valore orario operativo medio di 11.50€/ora per il personale di sala/cassa.
       </p>

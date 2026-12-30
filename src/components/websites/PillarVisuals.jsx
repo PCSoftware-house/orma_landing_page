@@ -1,7 +1,9 @@
 import { MessageCircle } from 'lucide-react'
 
 // Illustrazioni decorative delle schede "Cosa realizziamo": solo CSS, nascoste agli screen reader.
-const frame = 'relative h-52 overflow-hidden rounded-xl border border-line bg-canvas sm:h-60'
+// Nella fila del telefono le schede sono alte uguali: la figura prende lo spazio che avanza.
+const frame =
+  'relative h-52 overflow-hidden rounded-xl border border-line bg-canvas max-md:h-auto max-md:min-h-52 max-md:flex-1 sm:h-60'
 
 const Line = ({ className = '' }) => <span className={`block rounded-full bg-ink/15 ${className}`} />
 
@@ -61,7 +63,7 @@ export function PlatformVisual() {
   return (
     <div
       aria-hidden="true"
-      className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-[1.2fr_1fr] sm:p-5"
+      className="grid gap-3 rounded-xl border border-line bg-canvas p-4 max-md:order-first sm:grid-cols-[1.2fr_1fr] sm:p-5"
     >
       <div className="rounded-lg border border-line bg-elevate p-4">
         <span className="text-[12px] font-medium text-ink">Scegli le date</span>
@@ -83,10 +85,10 @@ export function PlatformVisual() {
         </span>
       </div>
       <div className="flex flex-col gap-3">
-        <div className="flex-1 rounded-lg border border-line bg-elevate p-4">
+        <div className="flex-1 rounded-lg border border-line bg-elevate p-4 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:py-3">
           <span className="text-[12px] text-muted">Il tuo preventivo</span>
-          <span className="mt-1 block text-[24px] font-medium tracking-[-0.03em] text-ink">3 notti</span>
-          <span className="mt-1 block text-[12px] text-muted">Totale calcolato subito</span>
+          <span className="mt-1 block text-[24px] font-medium tracking-[-0.03em] text-ink max-sm:mt-0 max-sm:text-[16px]">3 notti</span>
+          <span className="mt-1 block text-[12px] text-muted max-sm:hidden">Totale calcolato subito</span>
         </div>
         <span className="flex h-11 items-center justify-center gap-2 rounded-lg bg-accent text-[13px] font-semibold text-on-accent">
           <MessageCircle size={15} strokeWidth={2} />

@@ -4,6 +4,7 @@ import { TEAM_INTRO } from '../../data/about'
 import GlassCard from '../ui/GlassCard'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
+import Swipe from '../ui/Swipe'
 
 export default function Team() {
   return (
@@ -11,7 +12,7 @@ export default function Team() {
       <Reveal>
         <SectionHeading {...TEAM_INTRO} />
       </Reveal>
-      <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+      <Swipe label="Il team" className="grid max-w-3xl gap-4 sm:grid-cols-2">
         {CONTACTS.map((person, index) => (
           <Reveal key={person.name} delay={index * 80}>
             <GlassCard className="flex items-center gap-4 p-5">
@@ -35,7 +36,7 @@ export default function Team() {
             </GlassCard>
           </Reveal>
         ))}
-      </div>
+      </Swipe>
     </section>
   )
 }
