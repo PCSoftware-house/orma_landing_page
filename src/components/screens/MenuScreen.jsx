@@ -1,30 +1,36 @@
+import { useState } from 'react'
 import { euro } from '../../data/venue'
 
 export default function MenuScreen({ data }) {
   const categories = [...data.menu.categories].sort((a, b) => a.display_order - b.display_order)
+  const [filter, setFilter] = useState('TUTTI')
+  const visible = filter === 'TUTTI' ? categories : categories.filter((category) => category.name === filter)
 
   return (
     <div data-screen="menu" className="flex h-full flex-col">
-      <header className="border-b border-os-line px-5 py-4">
+      <header className="border-b border-os-line px-4 py-3 lg:px-5 lg:py-4">
         <div className="flex items-center justify-between">
           <h1 className="text-[11px] font-semibold tracking-[0.12em] text-os-secondary">MENU</h1>
           <span className="text-[18px] font-extrabold leading-none text-os-reservation">+</span>
         </div>
-        <div className="mt-3 flex gap-2 overflow-x-auto">
-          {['TUTTI', ...categories.map((category) => category.name)].map((name, index) => (
-            <span
+        <div className="no-scrollbar -mx-1 mt-2 flex gap-1 overflow-x-auto lg:mx-0 lg:mt-3 lg:gap-2">
+          {['TUTTI', ...categories.map((category) => category.name)].map((name) => (
+            <button
               key={name}
-              className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-bold tracking-[0.08em] ${
-                index === 0 ? 'bg-os-high text-os-text' : 'text-os-secondary'
+              type="button"
+              aria-pressed={name === filter}
+              onClick={() => setFilter(name)}
+              className={`shrink-0 min-h-11 rounded-full px-3.5 py-1 text-[12px] lg:min-h-0 lg:px-3 font-bold tracking-[0.08em] ${
+                name === filter ? 'bg-os-high text-os-text' : 'text-os-secondary'
               }`}
             >
               {name}
-            </span>
+            </button>
           ))}
         </div>
       </header>
-      <div className="min-h-0 flex-1 space-y-3 overflow-auto p-4">
-        {categories.map((category) => (
+      <div className="min-h-0 flex-1 space-y-3 overflow-auto p-3 lg:p-4">
+        {visible.map((category) => (
           <section key={category.id} className="overflow-hidden border border-os-line">
             <div className="flex h-11 items-center bg-os-low px-4">
               <span className="text-[12px] font-bold tracking-[0.12em] text-os-secondary">

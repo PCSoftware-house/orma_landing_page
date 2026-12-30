@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { Link } from 'react-router'
 import Reveal from '../ui/Reveal'
 
 const QUESTIONS = [
   {
-    q: 'Serve un hardware speciale o un cassa dedicata?',
+    q: 'Serve un hardware speciale o una cassa dedicata?',
     a: 'No. Orma funziona su qualsiasi iPad, tablet Android, PC o smartphone che già possiedi.',
   },
   {
@@ -16,22 +17,41 @@ const QUESTIONS = [
     a: "L'interfaccia è progettata per essere istantanea. Qualsiasi cameriere o operatore impara a usarlo in 5 minuti.",
   },
   {
+    q: 'Posso collegare Orma al sito web del mio locale?',
+    a: 'Sì, è un’opzione che attiviamo a richiesta: menu, prenotazioni ed eventi si sincronizzano tra sito e gestionale. Orma funziona anche senza sito.',
+  },
+  {
     q: 'Come posso provare Orma nel mio locale?',
     a: "Contattaci direttamente: analizzeremo le esigenze della tua sala e della tua cucina e ti attiveremo un accesso dimostrativo guidato senza alcun costo d'ingresso.",
   },
 ]
 
-export default function FaqSection({ title = 'Domande frequenti', items = QUESTIONS }) {
+export default function FaqSection({ title = 'Domande frequenti', items = QUESTIONS, body, cta }) {
   const [open, setOpen] = useState(0)
+  // Con un testo introduttivo le domande si affiancano al titolo invece di stare sotto.
+  const split = Boolean(body)
 
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
-      <Reveal as="h2" className="text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">
-        {title}
+    <section
+      id="faq"
+      className={`mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28 ${
+        split ? 'lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-14' : ''
+      }`}
+    >
+      <Reveal className={split ? 'lg:sticky lg:top-28 lg:self-start' : undefined}>
+        <h2 className="text-balance text-[1.75rem] font-medium leading-[1.2] tracking-[-0.04em] text-ink sm:text-4xl">{title}</h2>
+        {body ? <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{body}</p> : null}
+        {cta ? (
+          <Link to={cta.to} className="btn-secondary mt-6">
+            {cta.label}
+          </Link>
+        ) : null}
       </Reveal>
       <Reveal
         delay={80}
-        className="mt-10 max-w-3xl divide-y divide-[#27272A] overflow-hidden rounded-xl border border-[#27272A] bg-[#18181B]"
+        className={`mt-8 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface sm:mt-10 ${
+          split ? 'lg:mt-0' : 'max-w-3xl'
+        }`}
       >
         {items.map((item, index) => {
           const expanded = open === index
@@ -46,7 +66,7 @@ export default function FaqSection({ title = 'Domande frequenti', items = QUESTI
                 <span className="text-[15px] font-medium text-ink">{item.q}</span>
                 <ChevronDown
                   size={16}
-                  className={`shrink-0 text-[#A1A1AA] transition-transform duration-200 ${
+                  className={`shrink-0 text-muted transition-transform duration-200 ${
                     expanded ? 'rotate-180' : ''
                   }`}
                 />

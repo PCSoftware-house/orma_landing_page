@@ -116,7 +116,7 @@ function euroRoom(value) {
 function Panel({ title, note, children, className = '' }) {
   return (
     <section className={`border border-os-line bg-os-surface px-3 pb-3 pt-2.5 ${className}`}>
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className="text-[10px] font-semibold uppercase tracking-[0.11em] text-os-muted">{title}</h2>
         {note ? <p className="text-[11px] text-os-secondary">{note}</p> : null}
       </div>
@@ -127,7 +127,7 @@ function Panel({ title, note, children, className = '' }) {
 
 function Kpi({ label, value, hint, tone = 'text-os-text' }) {
   return (
-    <article className="min-w-0 border border-os-line bg-os-surface px-2.5 py-2.5">
+    <article className="min-w-0 border border-os-line bg-os-surface px-2.5 py-2.5 last:col-span-2 min-[1100px]:last:col-span-1">
       <p className="text-[10px] font-semibold uppercase leading-tight tracking-[0.06em] text-os-muted">{label}</p>
       <p className={`mt-1.5 text-[18px] font-bold tabular-nums leading-none ${tone}`}>{value}</p>
       <p className="mt-1.5 text-[11px] leading-snug text-os-secondary">{hint}</p>
@@ -163,7 +163,7 @@ function ShareBars() {
   return (
     <ul className="space-y-2">
       {ROOMS.map((room) => (
-        <li key={room.name} className="grid grid-cols-[108px_minmax(0,1fr)_32px_64px] items-center gap-2">
+        <li key={room.name} className="grid grid-cols-[96px_minmax(0,1fr)_32px_56px] items-center gap-2">
           <span className="truncate text-[12px] text-os-text">{room.name}</span>
           <span className="h-1.5 bg-os-high">
             <span className="block h-full" style={{ width: `${room.share}%`, background: room.color }} />
@@ -181,7 +181,7 @@ function RankList({ items, bar }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item.name} className="grid grid-cols-[14px_minmax(0,1.2fr)_minmax(36px,0.7fr)_28px_72px] items-center gap-1.5">
+        <li key={item.name} className="grid grid-cols-[14px_minmax(0,1fr)_28px_28px_60px] min-[390px]:grid-cols-[14px_minmax(0,1.6fr)_minmax(24px,0.6fr)_28px_60px] lg:grid-cols-[14px_minmax(0,1.2fr)_minmax(36px,0.7fr)_28px_72px] items-center gap-1.5">
           <span className="text-[11px] tabular-nums text-os-muted">{item.rank}</span>
           <span className="truncate text-[12px] text-os-text">{item.name}</span>
           <span className="h-1 bg-os-high">
@@ -210,7 +210,7 @@ function Panoramica({ traffic }) {
         <Panel title="Affluenza settimanale" note="Picco sabato">
           <Traffic traffic={traffic} />
         </Panel>
-        <Panel title="Incasso per sala">
+        <Panel title="Incasso per sala" className="hidden sm:block">
           <ShareBars />
         </Panel>
       </div>
@@ -219,7 +219,7 @@ function Panoramica({ traffic }) {
         <Panel title="Top 5 venduti">
           <RankList items={TOP} bar="#5C80BC" />
         </Panel>
-        <Panel title="Meno venduti">
+        <Panel title="Meno venduti" className="hidden sm:block">
           <RankList items={FLOP} bar="#71717A" />
         </Panel>
       </div>
@@ -233,7 +233,7 @@ function MenuEngineering() {
       <div className="grid gap-2.5 sm:grid-cols-2">
         {MATRIX.map((cell) => (
           <article key={cell.id} className="border border-os-line bg-os-surface px-3 py-2.5">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
               <h2 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-os-text">{cell.name}</h2>
               <span
                 className="shrink-0 border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em]"
@@ -292,13 +292,13 @@ function Sala() {
                   </p>
                 ) : null}
               </div>
-              <p className="text-right text-[13px] font-semibold tabular-nums text-os-text">{step.time}</p>
+              <p className="whitespace-nowrap text-right text-[13px] font-semibold tabular-nums text-os-text">{step.time}</p>
             </li>
           ))}
         </ol>
         <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-os-line pt-2.5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-os-muted">Tempo totale medio evasione</p>
-          <p className="text-[20px] font-bold tabular-nums leading-none text-[#10B981]">14 min 00s</p>
+          <p className="whitespace-nowrap text-[20px] font-bold tabular-nums leading-none text-[#10B981]">14 min 00s</p>
         </div>
       </Panel>
 
@@ -332,7 +332,28 @@ function StaffView() {
   return (
     <div className="space-y-3">
       <Panel title="Classifica operatori">
-        <div className="overflow-x-auto">
+        <ul className="divide-y divide-os-line sm:hidden">
+          {STAFF.map((person) => (
+            <li key={person.name} className="py-3 first:pt-0 last:pb-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-[14px] font-medium text-os-text">
+                  {person.name} <span className="text-[12px] font-normal text-os-secondary">· {person.role}</span>
+                </p>
+                <p className="text-[14px] font-semibold tabular-nums text-os-text">{euroIt(person.revenue)}</p>
+              </div>
+              <p className="mt-1 text-[12px] leading-relaxed tabular-nums text-os-secondary">
+                {person.orders} comande · scontrino {euroIt(person.ticket)} · {person.dwell} a tavolo
+              </p>
+              <p className="text-[12px] tabular-nums text-os-secondary">
+                Up-selling dolce/caffè{' '}
+                <span className={person.lead ? 'font-semibold text-[#10B981]' : 'font-semibold text-os-text'}>
+                  {person.upsell}%
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-os-line text-[10px] font-semibold uppercase tracking-[0.08em] text-os-muted">
@@ -398,10 +419,10 @@ export default function AnalyticsScreen({ data }) {
   const Active = PANELS[activeAnalyticsTab]
 
   return (
-    <div data-screen="analytics" className="h-full overflow-auto bg-os-bg px-4 pb-4 pt-4">
+    <div data-screen="analytics" className="h-full overflow-auto bg-os-bg p-3 lg:p-4">
       <h1 className="text-[16px] font-semibold tracking-[-0.02em] text-os-text">Statistiche e analytics</h1>
 
-      <div className="mt-3 flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Periodo">
+      <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto" role="tablist" aria-label="Periodo">
         {PERIODS.map((item) => {
           const selected = item === 'Settimana'
           return (
@@ -423,7 +444,7 @@ export default function AnalyticsScreen({ data }) {
         })}
       </div>
 
-      <div className="mt-2 flex gap-1 overflow-x-auto border-b border-os-line" role="tablist" aria-label="Viste di controllo">
+      <div className="mt-2 grid grid-cols-[1.45fr_1fr_1fr_1fr] border-b lg:flex lg:gap-1 border-os-line" role="tablist" aria-label="Viste di controllo">
         {VIEWS.map((view) => {
           const selected = view.id === activeAnalyticsTab
           const Icon = view.icon
@@ -434,11 +455,11 @@ export default function AnalyticsScreen({ data }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveAnalyticsTab(view.id)}
-              className={`flex shrink-0 items-center gap-1.5 border-b-2 px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors duration-150 ${
+              className={`flex min-h-11 items-center justify-center gap-1.5 border-b-2 px-0.5 py-2 text-[10px] min-[360px]:px-1 min-[360px]:text-[11px] lg:min-h-0 lg:shrink-0 lg:px-2.5 font-semibold uppercase tracking-[0.02em] transition-colors lg:tracking-[0.06em] duration-150 ${
                 selected ? 'border-os-accent text-os-text' : 'border-transparent text-os-muted hover:text-os-secondary'
               }`}
             >
-              <Icon size={13} strokeWidth={1.5} />
+              <Icon size={13} strokeWidth={1.5} className="hidden min-[360px]:block" />
               {view.label}
             </button>
           )

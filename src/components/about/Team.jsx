@@ -7,7 +7,7 @@ import SectionHeading from '../ui/SectionHeading'
 
 export default function Team() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
       <Reveal>
         <SectionHeading {...TEAM_INTRO} />
       </Reveal>
@@ -26,7 +26,7 @@ export default function Team() {
                 <p className="text-[13px] text-muted">{person.role}</p>
                 <a
                   href={`mailto:${person.email}`}
-                  className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted transition hover:text-ink"
+                  className="tap mt-1 inline-flex items-center gap-1.5 text-[13px] text-muted transition hover:text-ink"
                 >
                   <Mail size={13} strokeWidth={1.75} aria-hidden="true" />
                   {person.email}

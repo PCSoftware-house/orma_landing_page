@@ -1,44 +1,44 @@
-import { Database, Globe, MonitorSmartphone, MousePointerClick, Puzzle, Zap } from 'lucide-react'
+import { Globe, MonitorSmartphone, MousePointerClick, Puzzle, Ruler, Zap } from 'lucide-react'
 
 export const HERO = {
-  eyebrow: 'PC Software',
-  title: "Software house per l'hospitality.",
-  body: 'Progettiamo e sviluppiamo prodotti digitali per chi lavora nella ristorazione e nei locali. Orma è il nostro gestionale; siti web e soluzioni su misura nascono dallo stesso metodo.',
+  eyebrow: 'Chi siamo',
+  title: 'Due servizi, un solo team.',
+  body: 'Siamo PC Software. Sviluppiamo Orma, il gestionale per la ristorazione, e realizziamo siti web su misura per studi, brand e aziende.',
 }
 
 export const PRINCIPLES_INTRO = {
   eyebrow: 'Visione',
   title: 'Come costruiamo.',
-  body: 'Quattro principi che guidano ogni prodotto, dal gestionale ai siti web.',
+  body: 'Quattro principi che guidano ogni progetto, dal gestionale ai siti web.',
 }
 
 export const PRINCIPLES = [
   {
     icon: Zap,
-    title: 'Tempo reale per impostazione predefinita',
-    body: 'Ogni modifica arriva subito a sala, cucina e clienti: niente sincronizzazioni manuali né ritardi.',
+    title: 'Veloce prima di tutto',
+    body: 'Una comanda deve arrivare subito in cucina, una pagina deve aprirsi subito sul telefono.',
   },
   {
-    icon: Database,
-    title: 'Un solo dato, ovunque',
-    body: 'Menu, tavoli e prenotazioni vivono in un unico posto e alimentano gestionale, palmari, QR e sito.',
+    icon: Ruler,
+    title: 'Solo quello che serve',
+    body: 'Partiamo da come lavori tu e costruiamo le funzioni utili, senza aggiungere il resto.',
   },
   {
     icon: MonitorSmartphone,
-    title: 'Nessun hardware dedicato',
-    body: 'I nostri prodotti funzionano su iPad, tablet Android, PC e smartphone che il locale già possiede.',
+    title: 'Sui dispositivi che già esistono',
+    body: 'Smartphone, tablet e computer: niente hardware dedicato, per te e per chi ti visita.',
   },
   {
     icon: MousePointerClick,
-    title: 'Interfacce che si imparano in cinque minuti',
-    body: 'Progettiamo per chi lavora durante il servizio: poche azioni, chiare, senza corsi di formazione.',
+    title: 'Interfacce immediate',
+    body: 'Poche azioni, chiare. Chi usa quello che facciamo non deve seguire un corso.',
   },
 ]
 
 export const ECOSYSTEM_INTRO = {
-  eyebrow: 'Ecosistema',
-  title: 'Prodotti che parlano tra loro.',
-  body: 'Ogni soluzione funziona da sola ed è pensata per collegarsi alle altre.',
+  eyebrow: 'Cosa facciamo',
+  title: 'Scegli quello che ti serve.',
+  body: 'Ogni servizio è indipendente dagli altri.',
 }
 
 export const ECOSYSTEM = [
@@ -47,14 +47,14 @@ export const ECOSYSTEM = [
     icon: null,
     title: 'Orma — Gestionale',
     body: "Cassa, sala, comande, prenotazioni e analytics in un'unica piattaforma.",
-    to: '/',
+    to: '/orma',
     cta: 'Scopri Orma',
   },
   {
     id: 'websites',
     icon: Globe,
     title: 'Siti web su misura',
-    body: 'Siti custom per studi, brand, aziende e locali, con integrazione Orma opzionale.',
+    body: 'Siti custom per studi, brand e aziende, dal design alla pubblicazione.',
     to: '/websites',
     cta: 'Scopri i siti web',
   },
@@ -70,11 +70,11 @@ export const ECOSYSTEM = [
 
 export const TEAM_INTRO = {
   eyebrow: 'Team',
-  title: 'Le persone dietro Orma.',
+  title: 'Le persone dietro PC Software.',
   body: 'Parli direttamente con chi progetta e sviluppa il software.',
 }
 
 export const CONTACT = {
   title: 'Hai un progetto su misura?',
-  body: "Integrazioni, strumenti interni, prodotti digitali per l'hospitality: raccontaci cosa ti serve.",
+  body: "Integrazioni, strumenti interni, prodotti digitali: raccontaci cosa ti serve.",
 }

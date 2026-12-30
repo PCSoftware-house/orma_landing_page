@@ -15,9 +15,9 @@ const ACTIONS = ['ANNULLA', 'MODIFICA', 'AGGIUNGI COMANDA']
 export default function Prenotazioni({ data }) {
   const reservations = data.reservations
   return (
-    <div data-screen="prenotazioni" className="flex h-full min-w-0">
-      <section className="flex w-1/2 min-w-0 flex-col border-r border-[#27272A] bg-[#18181B]">
-        <header className="border-b border-[#27272A] px-4 py-4">
+    <div data-screen="prenotazioni" className="flex h-full min-w-0 flex-col lg:flex-row">
+      <section className="flex min-w-0 flex-col lg:w-1/2 lg:border-r border-[#27272A] bg-[#18181B]">
+        <header className="border-b border-[#27272A] px-3 py-3 lg:px-4 lg:py-4">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-[11px] font-semibold tracking-[0.12em] text-[#A1A1AA]">
               GESTORE PRENOTAZIONI
@@ -33,7 +33,7 @@ export default function Prenotazioni({ data }) {
               return (
                 <div
                   key={item.id}
-                  className={`flex h-[72px] min-w-0 flex-col items-center justify-center rounded-[10px] border ${
+                  className={`flex h-16 min-w-0 lg:h-[72px] flex-col items-center justify-center rounded-[10px] border ${
                     active
                       ? 'border-[#F97316] bg-[#F97316]/10 text-[#F97316]'
                       : 'border-[#27272A] text-[#A1A1AA]'
@@ -50,7 +50,7 @@ export default function Prenotazioni({ data }) {
             })}
           </div>
         </header>
-        <div className="min-h-0 flex-1 space-y-2 overflow-auto p-4">
+        <div className="min-h-0 flex-1 space-y-2 overflow-auto p-3 lg:p-4">
           {reservations.map((item) => (
             <article key={item.id} className="rounded-xl border border-[#27272A] bg-[#111113] p-3">
               <div className="flex items-start justify-between gap-3">
@@ -85,7 +85,7 @@ export default function Prenotazioni({ data }) {
           ))}
         </div>
       </section>
-      <section className="min-w-0 flex-1 bg-[#0E0E11]">
+      <section className="hidden h-[420px] min-w-0 border-t border-[#27272A] bg-[#0E0E11] sm:block lg:h-auto lg:flex-1 lg:border-t-0">
         <FloorPlan zones={data.zones} tables={data.tables} reservations={reservations} />
       </section>
     </div>

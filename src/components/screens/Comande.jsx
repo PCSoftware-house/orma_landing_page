@@ -104,7 +104,7 @@ export default function Comande({ data }) {
   const ready = data.active_orders.filter((order) => order.status === 'READY')
 
   return (
-    <div data-screen="comande" className="grid h-full min-w-0 grid-cols-2 gap-4 bg-[#0E0E11] p-4">
+    <div data-screen="comande" className="grid h-full min-w-0 gap-3 bg-[#0E0E11] p-3 sm:grid-cols-2 lg:gap-4 lg:p-4">
       <Column title="COMANDE DA FARE" tone="pending" orders={pending} />
       <Column title="COMANDE PRONTE" tone="ready" orders={ready} />
     </div>

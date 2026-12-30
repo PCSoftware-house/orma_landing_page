@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { readConsent, writeConsent } from '../../lib/consent'
 
-const STORAGE_KEY = 'orma_cookie_consent'
 const GA_MEASUREMENT_ID = 'G-J3NG91KYT9'
 
 function ensureGtag() {
@@ -26,13 +26,16 @@ function loadAnalytics() {
   window.gtag('config', GA_MEASUREMENT_ID)
 }
 
-export default function CookieBanner() {
+// compact: versione bassa e senza blocco dello scroll per la pagina di scelta. Pubblica il proprio
+// ingombro in --cookie-space, così la pagina gli riserva spazio e il banner non copre nulla.
+export default function CookieBanner({ compact = false }) {
   const [visible, setVisible] = useState(false)
   const [nudge, setNudge] = useState(false)
   const nudgeTimer = useRef(null)
+  const panelRef = useRef(null)
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = readConsent()
     if (stored === 'granted') loadAnalytics()
     else if (stored !== 'denied') setVisible(true)
 
@@ -44,7 +47,7 @@ export default function CookieBanner() {
   }, [])
 
   useEffect(() => {
-    if (!visible) return undefined
+    if (!visible || compact) return undefined
     const html = document.documentElement
     const body = document.body
     const previousHtml = html.style.overflow
@@ -76,17 +79,32 @@ export default function CookieBanner() {
       window.removeEventListener('touchmove', blockScroll)
       window.removeEventListener('keydown', blockKeys)
       clearTimeout(nudgeTimer.current)
+      setNudge(false)
     }
-  }, [visible])
+  }, [visible, compact])
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!visible || !compact || !panel) return undefined
+    const root = document.documentElement
+    const publish = () => root.style.setProperty('--cookie-space', `${panel.offsetHeight + 8}px`)
+    publish()
+    const observer = new ResizeObserver(publish)
+    observer.observe(panel)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--cookie-space')
+    }
+  }, [visible, compact])
 
   function accept() {
-    localStorage.setItem(STORAGE_KEY, 'granted')
+    writeConsent('granted')
     loadAnalytics()
     setVisible(false)
   }
 
   function reject() {
-    localStorage.setItem(STORAGE_KEY, 'denied')
+    writeConsent('denied')
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', { analytics_storage: 'denied' })
     }
@@ -95,28 +113,50 @@ export default function CookieBanner() {
 
   if (!visible) return null
 
+  if (compact) {
+    return (
+      <aside
+        ref={panelRef}
+        className="fixed bottom-2 left-1/2 z-[70] flex w-[min(44rem,calc(100%-1rem))] -translate-x-1/2 flex-col gap-2.5 rounded-xl border border-ink/20 bg-surface p-3 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:flex-row sm:items-center sm:gap-4"
+        aria-label="Informativa cookie"
+      >
+        <p className="flex-1 text-[12px] leading-snug text-muted">
+          Usiamo cookie tecnici essenziali e, solo se accetti, cookie analitici anonimi per misurare il traffico.
+        </p>
+        <div className="flex gap-2">
+          <button type="button" className="btn-primary !min-h-10 flex-1 whitespace-nowrap" onClick={accept}>
+            Accetta tutti
+          </button>
+          <button type="button" className="btn-secondary !min-h-10 flex-1 whitespace-nowrap" onClick={reject}>
+            Solo essenziali
+          </button>
+        </div>
+      </aside>
+    )
+  }
+
   return (
     <aside
-      className={`fixed bottom-4 left-1/2 z-[70] w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-2xl border bg-[#0B0B0C] p-5 transition duration-200 ${
+      className={`fixed bottom-4 left-1/2 z-[70] w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-2xl border bg-surface p-4 sm:p-5 transition duration-200 ${
         nudge
-          ? 'border-[#5C80BC] shadow-[0_0_0_4px_rgba(92,128,188,0.45),0_24px_80px_rgba(0,0,0,0.45)]'
-          : 'border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.45)]'
+          ? 'border-accent shadow-[0_24px_80px_rgba(0,0,0,0.45)]'
+          : 'border-ink/20 shadow-[0_24px_80px_rgba(0,0,0,0.45)]'
       }`}
       aria-label="Informativa cookie"
     >
       <p className="text-[14px] font-medium tracking-[-0.02em] text-ink">Informativa Privacy &amp; Cookie</p>
       <p className="mt-2 text-[13px] leading-relaxed text-muted">
         Utilizziamo cookie tecnici essenziali e cookie analitici anonimi per analizzare il traffico e
-        migliorare l&apos;esperienza su Orma.
+        migliorare l&apos;esperienza sul sito.
       </p>
       {nudge ? (
-        <p className="mt-3 text-[12px] font-medium text-[#FAFAFA]">Scegli un&apos;opzione per scorrere il sito.</p>
+        <p className="mt-3 text-[12px] font-medium text-ink">Scegli un&apos;opzione per scorrere il sito.</p>
       ) : null}
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <button type="button" className="btn-primary !h-10 flex-1 !px-4" onClick={accept}>
+      <div className="mt-4 flex gap-2">
+        <button type="button" className="btn-primary !h-11 flex-1 !px-3" onClick={accept}>
           Accetta tutti
         </button>
-        <button type="button" className="btn-secondary !h-10 flex-1 !px-4" onClick={reject}>
+        <button type="button" className="btn-secondary !h-11 flex-1 !px-3" onClick={reject}>
           Solo essenziali
         </button>
       </div>

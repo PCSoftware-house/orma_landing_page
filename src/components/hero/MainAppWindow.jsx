@@ -18,12 +18,12 @@ import Prenotazioni from '../screens/Prenotazioni'
 import Registratore from '../screens/Registratore'
 
 const TABS = [
-  { id: 'registratore', label: 'Registratore', icon: CreditCard },
-  { id: 'comande', label: 'Comande', icon: Receipt },
-  { id: 'planimetria', label: 'Planimetria', icon: LayoutGrid },
-  { id: 'prenotazioni', label: 'Prenotazioni', icon: Calendar },
-  { id: 'menu', label: 'Menu', icon: UtensilsCrossed },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'registratore', label: 'Registratore', short: 'Cassa', icon: CreditCard },
+  { id: 'comande', label: 'Comande', short: 'Comande', icon: Receipt },
+  { id: 'planimetria', label: 'Planimetria', short: 'Sala', icon: LayoutGrid },
+  { id: 'prenotazioni', label: 'Prenotazioni', short: 'Prenota', icon: Calendar },
+  { id: 'menu', label: 'Menu', short: 'Menu', icon: UtensilsCrossed },
+  { id: 'analytics', label: 'Analytics', short: 'Dati', icon: BarChart3 },
 ]
 
 function CommandBar() {
@@ -43,7 +43,7 @@ function CommandBar() {
 
 function WindowSidebar({ activeTab, onTab, tenant }) {
   return (
-    <aside className="flex w-[200px] shrink-0 flex-col border-r border-os-line bg-os-low">
+    <aside className="hidden w-[200px] lg:flex shrink-0 flex-col border-r border-os-line bg-os-low">
       <div className="border-b border-os-line px-3 py-3">
         <p className="text-[14px] font-bold leading-none text-os-text">Orma</p>
         <p className="mt-1 text-[12px] text-os-secondary">{tenant}</p>
@@ -82,16 +82,49 @@ function WindowSidebar({ activeTab, onTab, tenant }) {
   )
 }
 
+// Sotto lg la barra laterale diventa una fila di schede e la schermata prende la sua altezza
+// naturale: niente scorrimento interno che blocchi quello della pagina.
+function MobileTabs({ activeTab, onTab }) {
+  return (
+    <nav className="grid grid-cols-6 gap-0.5 border-b border-os-line bg-os-low p-1 lg:hidden" aria-label="Schermate di Orma">
+      {TABS.map((tab) => {
+        const Icon = tab.icon
+        const active = activeTab === tab.id
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            aria-label={tab.label}
+            aria-current={active ? 'page' : undefined}
+            onClick={() => onTab(tab.id)}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[10px] leading-none tracking-[-0.02em] min-[360px]:text-[11px] transition-colors duration-150 ${
+              active ? 'bg-os-high font-semibold text-os-text' : 'font-medium text-os-secondary'
+            }`}
+          >
+            <Icon size={18} strokeWidth={1.75} aria-hidden="true" className={active ? 'text-os-accent' : ''} />
+            {tab.short}
+          </button>
+        )
+      })}
+    </nav>
+  )
+}
+
 export default function MainAppWindow() {
   const [data] = useState(datasetJson)
   const [activeTab, setActiveTab] = useState('analytics')
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-line bg-os-bg shadow-window">
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <WindowHeader center={<CommandBar />} />
-      <div className="h-[640px] overflow-auto">
-        <div className="flex h-full min-h-[640px] min-w-[960px]">
+    <div data-tone="demo" className="relative overflow-hidden rounded-xl border border-line bg-os-bg shadow-window">
+      <div className="hidden lg:block">
+        <WindowHeader center={<CommandBar />} />
+      </div>
+      <div className="lg:hidden">
+        <WindowHeader title={`Orma · ${data.tenant_name}`} />
+      </div>
+      <MobileTabs activeTab={activeTab} onTab={setActiveTab} />
+      <div className="min-h-[480px] lg:h-[640px] lg:overflow-auto">
+        <div className="flex h-full lg:min-h-[640px] lg:min-w-[960px]">
           <WindowSidebar activeTab={activeTab} onTab={setActiveTab} tenant={data.tenant_name} />
           <div className="min-w-0 flex-1">
             <div key={activeTab} className="h-full">

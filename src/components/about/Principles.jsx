@@ -5,7 +5,7 @@ import SectionHeading from '../ui/SectionHeading'
 
 export default function Principles() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
       <Reveal>
         <SectionHeading {...PRINCIPLES_INTRO} />
       </Reveal>

@@ -1,20 +1,23 @@
 import { Mail, MessageCircle, Phone } from 'lucide-react'
 import { CONTACTS, whatsappUrl } from '../../config/site'
+import { trackWhatsappClick } from '../../lib/analytics'
 
 export default function FinalCta({
+  site,
   title = 'Porta Orma nel tuo locale',
   body = "Chiamaci per prenotare una dimostrazione dal vivo o per richiedere l'attivazione per la tua struttura.",
 }) {
   return (
-    <section id="contatti" className="mx-auto max-w-6xl px-4 pb-28 sm:px-6">
-      <div className="mx-auto max-w-4xl rounded-2xl border border-[#27272A] bg-[#18181B] px-6 py-12 text-center sm:px-12">
-        <h2 className="text-3xl font-medium tracking-[-0.04em] text-ink sm:text-4xl">{title}</h2>
+    <section id="contatti" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+      <div data-tone={site.id === 'websites' ? 'nero' : 'grigio'} className="mx-auto max-w-4xl rounded-2xl border border-line bg-surface px-3 py-10 text-center sm:px-12 sm:py-12">
+        <h2 className="text-balance text-[1.75rem] font-medium leading-[1.2] tracking-[-0.04em] text-ink sm:text-4xl">{title}</h2>
         <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted">{body}</p>
         <div className="mt-10 grid w-full grid-cols-1 gap-4 text-left md:grid-cols-2">
           {CONTACTS.map((contact) => (
             <div
               key={contact.name}
-              className="flex flex-col rounded-xl border border-line bg-[#111113] p-5 sm:p-6"
+              data-tone="base"
+              className="flex flex-col rounded-xl border border-line bg-canvas p-5 sm:p-6"
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-faint">
                 {contact.focus}
@@ -31,18 +34,22 @@ export default function FinalCta({
                   <p className="text-[13px] text-muted">{contact.role}</p>
                 </div>
               </div>
-              <p className="mt-4 text-[14px] leading-relaxed text-muted">{contact.description}</p>
+              <p className="mt-4 text-[14px] leading-relaxed text-muted">{site.contacts[contact.name].description}</p>
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-auto sm:pt-6">
-                <a href={`tel:${contact.phoneTel}`} className="btn-primary !h-auto min-h-11 !px-5 py-2.5 text-center">
+                <a href={`tel:${contact.phoneTel}`} className="btn-secondary !h-auto min-h-11 !px-5 py-2.5 text-center">
                   <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   Chiamaci · {contact.phoneDisplay}
                 </a>
-                <a href={`mailto:${contact.email}`} className="btn-primary !h-auto min-h-11 !px-5 py-2.5 text-center">
+                <a href={`mailto:${contact.email}`} className="btn-secondary !h-auto min-h-11 !px-5 py-2.5 text-center">
                   <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  Scrivici · {contact.email}
+                  <span>
+                    <span className="hidden lg:inline">Scrivici · </span>
+                    {contact.email}
+                  </span>
                 </a>
                 <a
-                  href={whatsappUrl(contact)}
+                  href={whatsappUrl(contact.phoneTel, site.contacts[contact.name].whatsappText)}
+                  onClick={() => trackWhatsappClick(site.id, contact.name)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary !h-auto min-h-11 !px-5 py-2.5 text-center"

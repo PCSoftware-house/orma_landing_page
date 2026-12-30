@@ -16,25 +16,26 @@ export function useSeo(path) {
     if (!entry) return
     const url = canonicalUrl(path)
     document.title = entry.title
+    // 404.html nasce con noindex: va tolto se da lì si naviga verso una pagina vera.
+    document.head.querySelector('meta[name="robots"]')?.remove()
     setAttr('meta[name="description"]', 'content', entry.description)
     setAttr('link[rel="canonical"]', 'href', url)
+    setAttr('meta[property="og:site_name"]', 'content', entry.siteName)
     setAttr('meta[property="og:title"]', 'content', entry.title)
     setAttr('meta[property="og:description"]', 'content', entry.description)
     setAttr('meta[property="og:url"]', 'content', url)
+    setAttr('meta[property="og:image"]', 'content', SITE.origin + entry.image)
+    setAttr('meta[property="og:image:alt"]', 'content', entry.title)
   }, [path])
 }
 
 export function useNoIndex(title) {
   useEffect(() => {
-    const previousTitle = document.title
     document.title = title
+    if (document.head.querySelector('meta[name="robots"]')) return
     const meta = document.createElement('meta')
     meta.name = 'robots'
     meta.content = 'noindex'
     document.head.appendChild(meta)
-    return () => {
-      meta.remove()
-      document.title = previousTitle
-    }
   }, [title])
 }

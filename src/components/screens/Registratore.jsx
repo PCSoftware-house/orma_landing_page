@@ -36,8 +36,8 @@ export default function Registratore({ data }) {
   const tax = selected ? taxOf(selected.total) : null
 
   return (
-    <div data-screen="registratore" className="flex h-full min-w-0 gap-4 p-4">
-      <section className="relative flex w-1/2 min-w-0 flex-col border border-os-line bg-[#121215]">
+    <div data-screen="registratore" className="flex h-full min-w-0 flex-col gap-3 p-3 sm:flex-row lg:gap-4 lg:p-4">
+      <section className="relative hidden w-1/2 min-w-0 lg:flex flex-col border border-os-line bg-[#121215]">
         <header className="flex h-11 shrink-0 items-center gap-2 px-3.5">
           <span className="h-1.5 w-1.5 rounded-full bg-os-free" />
           <span className="text-[11px] font-semibold tracking-[0.14em] text-os-secondary">
@@ -55,7 +55,7 @@ export default function Registratore({ data }) {
         </div>
       </section>
 
-      <section className="flex w-1/4 min-w-0 flex-col border border-os-line bg-os-surface">
+      <section className="flex min-w-0 flex-col border sm:w-1/2 lg:w-1/4 border-os-line bg-os-surface">
         <header className="flex h-11 shrink-0 items-center gap-1.5 border-b border-os-line px-3">
           <Pill>Solo da incassare</Pill>
           <Pill active>Tutti</Pill>
@@ -88,7 +88,7 @@ export default function Registratore({ data }) {
         </div>
       </section>
 
-      <section className="flex w-1/4 min-w-0 flex-col overflow-hidden rounded-xl border border-os-line bg-os-surface">
+      <section className="flex min-w-0 flex-col overflow-hidden sm:w-1/2 lg:w-1/4 rounded-xl border border-os-line bg-os-surface">
         <header className="flex h-11 shrink-0 items-center gap-1.5 border-b border-os-line px-2">
           <Pill active>Pre-conto</Pill>
           <Pill>Scontrino fiscale</Pill>

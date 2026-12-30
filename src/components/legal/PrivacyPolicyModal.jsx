@@ -25,7 +25,7 @@ export default function PrivacyPolicyModal({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="privacy-title"
-        className="relative max-h-[min(640px,calc(100vh-2rem))] w-full max-w-lg overflow-auto rounded-2xl border border-[#27272A] bg-[#18181B] px-6 py-6 shadow-window sm:px-8"
+        className="relative max-h-[min(640px,calc(100vh-2rem))] w-full max-w-lg overflow-auto rounded-2xl border border-line bg-surface px-6 py-6 shadow-window sm:px-8"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="privacy-title" className="text-[18px] font-medium tracking-[-0.03em] text-ink">
@@ -34,7 +34,7 @@ export default function PrivacyPolicyModal({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-white/[0.04] hover:text-ink"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-ink"
             aria-label="Chiudi"
           >
             <X size={16} strokeWidth={1.75} />
@@ -42,8 +42,8 @@ export default function PrivacyPolicyModal({ open, onClose }) {
         </div>
         <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-muted">
           <p>
-            Questo sito è gestito da PC Software e presenta Orma, i servizi di sviluppo web per
-            locali e le soluzioni su misura per l&apos;hospitality.
+            Questo sito è gestito da PC Software e presenta Orma, il gestionale per la ristorazione,
+            e il servizio di realizzazione di siti web su misura.
           </p>
           <p>
             I dati inviati tramite i canali di contatto sono usati esclusivamente per rispondere alle

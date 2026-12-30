@@ -1,8 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { CTA, NAV } from '../../config/site'
 import Logo from '../ui/Logo'
+
+// Le voci con ancora puntano alla pagina già aperta: solo quelle verso altre pagine hanno lo stato attivo.
+function NavItem({ link, className, onClick }) {
+  const isAnchor = link.to.includes('#')
+  const stateClass = (active) =>
+    `${className} transition ${
+      active ? 'bg-ink/10 text-ink' : 'text-muted hover:bg-ink/[0.06] hover:text-ink'
+    }`
+  if (isAnchor) {
+    return (
+      <Link to={link.to} className={stateClass(false)} onClick={onClick}>
+        {link.label}
+      </Link>
+    )
+  }
+  return (
+    <NavLink to={link.to} className={({ isActive }) => stateClass(isActive)} onClick={onClick}>
+      {link.label}
+    </NavLink>
+  )
+}
 
 function skipToContent(event) {
   const main = document.getElementById('contenuto')
@@ -12,14 +32,32 @@ function skipToContent(event) {
   main.scrollIntoView()
 }
 
-export default function Navbar() {
+export default function Navbar({ site }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef(null)
   const { pathname } = useLocation()
-  const cta = CTA[pathname] ?? CTA['/']
+  const { nav, cta } = site
 
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
+
+  // Un tocco fuori dal menu o Esc lo chiudono.
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    function onPointer(event) {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   return (
     <>
@@ -30,74 +68,52 @@ export default function Navbar() {
       >
         Vai al contenuto
       </a>
-      <header className="fixed left-1/2 top-4 z-50 w-[min(72rem,calc(100%-1.5rem))] -translate-x-1/2">
-        <div className="relative flex h-12 items-center gap-2 rounded-2xl border border-line bg-canvas/70 px-2.5 shadow-glass backdrop-blur-xl sm:px-3">
-          <Logo />
+      <header ref={headerRef} className="fixed left-1/2 top-3 sm:top-4 z-50 w-[min(72rem,calc(100%-1.5rem))] -translate-x-1/2">
+        <div className="relative flex h-12 items-center gap-2 rounded-2xl border border-line bg-canvas px-2.5 sm:px-3">
+          <Logo site={site} className="tap" onClick={() => setMenuOpen(false)} />
 
           <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Principale">
-            {NAV.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) =>
-                  `rounded-md px-2.5 py-1.5 text-[13px] transition ${
-                    isActive
-                      ? 'bg-white/[0.06] text-ink'
-                      : 'text-muted hover:bg-white/[0.04] hover:text-ink'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
+            {nav.map((link) => (
+              <NavItem key={link.to} link={link} className="tap rounded-md px-2.5 py-1.5 text-[13px]" />
             ))}
           </nav>
 
           <div className="ml-auto hidden items-center md:flex">
-            <Link to={cta.to} className="btn-primary group">
+            <Link to={cta.to} className="btn-primary group !min-h-9">
               {cta.label}
               <ArrowRight
                 size={14}
                 strokeWidth={1.5}
-                className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
+                className="transition group-hover:translate-x-0.5"
               />
             </Link>
           </div>
 
           <button
             type="button"
-            className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-md text-muted transition hover:bg-white/5 hover:text-ink md:hidden"
+            className="-mr-1.5 ml-auto inline-flex h-11 w-11 items-center justify-center rounded-md text-muted transition hover:bg-ink/[0.06] hover:text-ink md:hidden"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Chiudi menu' : 'Apri menu'}
             onClick={() => setMenuOpen((value) => !value)}
           >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            {menuOpen ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
           </button>
         </div>
 
         {menuOpen ? (
-          <div className="mt-2 rounded-2xl border border-line bg-canvas/95 p-2 shadow-window backdrop-blur-xl md:hidden">
+          <div className="mt-2 max-h-[calc(100svh-5rem)] overflow-y-auto rounded-2xl border border-line bg-canvas p-2 shadow-window md:hidden">
             <nav className="flex flex-col" aria-label="Mobile">
-              {NAV.map((link) => (
-                <NavLink
+              {nav.map((link) => (
+                <NavItem
                   key={link.to}
-                  to={link.to}
-                  end={link.end}
-                  className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-[14px] transition ${
-                      isActive
-                        ? 'bg-white/[0.06] text-ink'
-                        : 'text-muted hover:bg-white/[0.04] hover:text-ink'
-                    }`
-                  }
+                  link={link}
+                  className="flex min-h-12 items-center rounded-lg px-3 text-[16px]"
                   onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </NavLink>
+                />
               ))}
             </nav>
             <div className="mt-2 border-t border-line p-2">
-              <Link to={cta.to} className="btn-primary w-full" onClick={() => setMenuOpen(false)}>
+              <Link to={cta.to} className="btn-primary !h-12 w-full !text-[15px]" onClick={() => setMenuOpen(false)}>
                 {cta.label}
               </Link>
             </div>

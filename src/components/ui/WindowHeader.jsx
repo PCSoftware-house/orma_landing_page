@@ -1,5 +1,3 @@
-const DOTS = ['#ff5f57', '#febc2e', '#28c840']
-
 export default function WindowHeader({ title, center, trailing, dense = false }) {
   return (
     <div
@@ -8,12 +6,8 @@ export default function WindowHeader({ title, center, trailing, dense = false })
       }`}
     >
       <div className="flex items-center gap-[6px]" aria-hidden="true">
-        {DOTS.map((color) => (
-          <span
-            key={color}
-            className="h-[10px] w-[10px] rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.18)]"
-            style={{ backgroundColor: color }}
-          />
+        {[0, 1, 2].map((dot) => (
+          <span key={dot} className="h-[10px] w-[10px] rounded-full bg-ink/25" />
         ))}
       </div>
 
